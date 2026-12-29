@@ -30,6 +30,7 @@ const PAGES = {
   // usine synthétique passée par l'extraction de commun/ficsit-usine-worker.js, puis rendue
   'depot-dimensionnel.html': p => p.evaluate(usineTest),
   'energie-noeuds.html': null,
+  'energie-vehicules.html': null,
   'planner.html': null,
   // vitrine de la charte commune (commun/ficsit-hud.css)
   'journal.html': null,
@@ -220,6 +221,27 @@ const CHECKS = {
     if (!lignes().some(l => l.classList.contains('hors') && l.querySelector('.manque'))) out.push('ce qui manque aux filières grisées n\'est pas dit');
     FicsitPartie.oublier();
     if (document.querySelector('#tableau .ligne.hors')) out.push('filières restées grisées après oubli de la partie');
+    return out;
+  },
+  // véhicules : camion à 1 km = (2 000 m à 89 km/h × 75 MW + 16 s × 20 MW) ÷ 48 piles = 133 MJ ; à 5 km le train de 8
+  // wagons passe devant le camion ; partie au tracteur seul : les autres modes sont grisés, et disent pourquoi
+  'energie-vehicules.html': () => {
+    const out = [], lignes = id => [...document.querySelectorAll(`#${id} .ligne:not(.tete)`)];
+    const val = (id, nom, i) => { const l = lignes(id).find(l => l.querySelector('.nom').innerText.startsWith(nom));
+      return l ? l.querySelectorAll('.cel .mw')[i].innerText.replace(/\s+/g, ' ') : 'absent'; };
+    const n = ['distance', 'debit', 'fluides', 'carburants'].map(id => lignes(id).length).join(' ');
+    if (n !== '7 7 4 7') out.push(`lignes des tableaux : ${n} (7 7 4 7 attendues)`);
+    if (/NaN|undefined|vehic[A-Z]/.test(document.getElementById('contenu').innerText)) out.push('valeur ou texte invalide');
+    if (val('distance', 'Camion', 0) !== '133 MJ') out.push('camion à 1 km : ' + val('distance', 'Camion', 0));
+    if (!(parseFloat(val('distance', 'Train, 8', 2)) < parseFloat(val('distance', 'Camion', 2)))) out.push('5 km : le train de 8 wagons devrait passer devant le camion');
+    if (document.querySelector('#contenu .ligne.hors')) out.push('mode grisé sans partie importée');
+    FicsitPartie.enregistrer({nom: 'Test', date: '2026-01-31T03:06:00.000Z', duree: 3600, version: 58, lu: 'test-vehicules',
+      recettes: ['Recipe_Tractor_C', 'Recipe_TruckStation_C'], schemas: [], attente: []});
+    const ok = lignes('distance').filter(l => !l.classList.contains('hors'));
+    if (ok.length !== 1 || !ok[0].innerText.startsWith('Tracteur')) out.push(`partie au tracteur : ${ok.length} mode(s) disponible(s)`);
+    if (lignes('distance').some(l => l.classList.contains('hors') !== !!l.querySelector('.manque'))) out.push('mode grisé sans explication');
+    FicsitPartie.oublier();
+    if (document.querySelector('#contenu .ligne.hors')) out.push('modes restés grisés après oubli de la partie');
     return out;
   },
   // planificateur : objectif par défaut (10 plaques renforcées /min → 120 minerai de fer), recette imposée, partie importée

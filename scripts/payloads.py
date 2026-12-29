@@ -138,6 +138,25 @@ def payload_energie():
     print(f"energie-noeuds.html : {len(ch)} filières")
 
 
+def payload_vehicules():
+    """Rentabilité énergétique des véhicules (energie-vehicules.html) : tout est calculé par scripts/vehicules.py."""
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import vehicules
+    p = ROOT / "energie-vehicules.html"
+    s = avant = p.read_text(encoding="utf-8")
+    m, _ = bloc_json(s, "payload")
+    solides, fluides, carburants = vehicules.tableau(), vehicules.tableau(True), vehicules.carburants()
+    for v in solides + fluides:
+        SLUGS[v["slug"]] = v["slug"]   # icône hors référentiel, rapportée par donnees.py
+        icone_fichier(v["slug"])
+    for c in carburants:
+        c["slug"] = icone_fichier(c["item"])
+    neuf = {"distances": vehicules.DISTANCES, "debits": vehicules.DEBITS, "solides": solides, "fluides": fluides, "carburants": carburants}
+    s = s[:m.start(2)] + json.dumps(neuf, ensure_ascii=False, separators=(",", ":")) + s[m.end(2):]
+    ecrire(p, s, avant)
+    print(f"energie-vehicules.html : {len(solides)} modes, {len(fluides)} pour les fluides, {len(carburants)} carburants")
+
+
 def page_icones_partagees(fichier, ident, cle=None):
     """Remplace un dictionnaire d'icônes nom → base64 ou slug par nom → slug (fichiers partagés, icone_fichier)."""
     p = ROOT / fichier
@@ -449,6 +468,7 @@ if __name__ == "__main__":
     memo()
     payload_depot()
     payload_energie()
+    payload_vehicules()
     payload_planner()
     # icônes partagées que plus aucune page n'utilise
     if not VERIF and ICO44.exists():

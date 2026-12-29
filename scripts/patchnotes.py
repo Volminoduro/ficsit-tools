@@ -42,6 +42,7 @@ THEMES = {
   "memo-ficsit.html": dict(ancre=("<footer", "avant")),
   "depot-dimensionnel.html": dict(ancre=("<footer", "avant")),
   "energie-noeuds.html": dict(ancre=("<footer", "avant")),
+  "energie-vehicules.html": dict(ancre=("<footer", "avant")),
   "planner.html": dict(ancre=("<footer", "avant")),
   "index.html": dict(ancre=("<footer", "avant")),
 }

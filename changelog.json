@@ -1412,6 +1412,26 @@
           }
         }
       ]
+    },
+    "energie-vehicules.html": {
+      "nom": {
+        "fr": "Rentabilité énergétique des véhicules",
+        "en": "Energy cost of vehicles"
+      },
+      "entrees": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-29",
+          "titre": {
+            "fr": "Rentabilité énergétique des véhicules",
+            "en": "Energy cost of vehicles"
+          },
+          "texte": {
+            "fr": "Combien d'énergie coûte une pile transportée en tracteur, camion, explorateur, train ou drone, à 1, 2 et 5 km, et combien de MW et de véhicules pour 1, 10 ou 50 piles par minute. Fluides et carburants du drone compris. Avec une partie importée, les modes pas encore débloqués sont grisés.",
+            "en": "How much energy one stack costs by tractor, truck, explorer, train or drone, at 1, 2 and 5 km, and how many MW and vehicles for 1, 10 or 50 stacks per minute. Fluids and drone fuels included. With an imported game, modes not yet unlocked are greyed out."
+          }
+        }
+      ]
     }
   }
 }

@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<!-- FICSIT-LANG:START -->
+<link rel="stylesheet" href="commun/ficsit-commun.css?v=3c2d4213d8">
+<script src="commun/ficsit-commun.js?v=86fb1a20dc"></script>
+<!-- FICSIT-LANG:END -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Satisfactory : énergie dépensée par pile transportée en tracteur, camion, train ou drone, selon la distance et le débit.">
+<meta name="theme-color" content="#1b1b1b">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FICSIT Tools">
+<meta property="og:title" content="FICSIT Tools">
+<meta property="og:description" content="Satisfactory : énergie dépensée par pile transportée en tracteur, camion, train ou drone, selon la distance et le débit.">
+<title data-fr="Rentabilité énergétique des véhicules — tracteur, camion, train ou drone" data-en="Energy cost of vehicles — tractor, truck, train or drone">Rentabilité énergétique des véhicules — tracteur, camion, train ou drone</title>
+<style>
+  /* Palette FICSIT : acier sombre, orange signalétique */
+  :root{
+    --bg:var(--f-fond); --panel:var(--f-fenetre); --panel2:var(--f-fenetre2); --deep:var(--f-creux);
+    --rule:var(--f-trait); --rule2:var(--f-trait2); --grid:var(--f-fenetre2);
+    --ink:var(--f-encre); --dim:var(--f-encre2); --mute:var(--f-encre3);
+    --or:var(--f-or); --or2:var(--f-or-fonce); --bad:var(--f-rouge);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);
+    font-family:var(--f-police),Segoe UI,sans-serif;font-size:15px;line-height:1.55;
+    -webkit-text-size-adjust:100%}
+  body{background-image:linear-gradient(180deg,rgba(229,147,69,.05) 0,transparent 420px),
+    repeating-linear-gradient(0deg,rgba(255,255,255,.012) 0 1px,transparent 1px 4px)}
+  .wrap{max-width:1080px;margin:0 auto;padding:26px 16px 90px}
+  h1,h2,.tete,.mw{font-family:var(--f-titre),Arial Narrow,sans-serif;font-stretch:var(--f-serre)}
+  h1{font-size:clamp(30px,7vw,54px);line-height:.98;margin:0 0 4px;font-weight:700;text-transform:uppercase;color:#fff;overflow-wrap:anywhere}
+  h1 em{font-style:normal;color:var(--or)}
+  .eyebrow{font-family:var(--f-titre);font-stretch:var(--f-serre);color:var(--or);letter-spacing:.18em;text-transform:uppercase;font-size:13px;margin:0 0 6px}
+  .stripe{height:3px;margin:12px 0 16px;background:var(--f-or)}
+  h2{font-size:clamp(17px,3.6vw,21px);margin:40px 0 6px;color:#fff;text-transform:uppercase;letter-spacing:.16em;
+    font-weight:500;padding-bottom:9px;border-bottom:1px solid var(--f-trait2)}
+  p{margin:.5em 0}
+  .lede{color:var(--dim);max-width:72ch}
+  .contexte{margin:16px 0 0;padding:10px 14px;background:var(--panel);border-left:3px solid var(--or);
+    font-size:14px;color:var(--dim)}
+  .contexte b{color:var(--ink)}
+  /* tableau : une ligne par mode de transport, trois colonnes */
+  .tab{margin-top:18px}
+  .ligne{display:grid;grid-template-columns:minmax(0,2.1fr) repeat(3,minmax(0,1fr));gap:0 12px;padding:12px 10px;border-bottom:1px solid var(--rule);background:var(--panel)}
+  .ligne.tete{padding:8px 10px;background:var(--f-barre);color:var(--dim);font-size:12.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;border-bottom:0}
+  .ligne.tete span:not(:first-child){text-align:right}
+  .ligne.hors{opacity:.5}
+  .fil{min-width:0}
+  .fil .nom{display:flex;align-items:center;gap:8px;color:#fff;font-weight:600;overflow-wrap:anywhere}
+  .fil .nom img{width:34px;height:34px;flex:none;padding:3px;background:var(--f-case);border-radius:3px}
+  .fil .gen{color:var(--dim);font-size:13px}
+  .fil .res{white-space:nowrap}
+  .fil .res img{width:18px;height:18px;vertical-align:-4px;margin-right:3px}
+  .fil .etapes{color:var(--mute);font-size:12.5px;overflow-wrap:anywhere}
+  .fil .det{color:var(--dim);font-size:12.5px;margin-top:4px;overflow-wrap:anywhere}
+  .fil .manque{color:var(--bad);font-size:12.5px;margin-top:4px}
+  .fil .pal{display:inline-block;margin-left:6px;padding:0 7px;background:var(--f-pastille);color:#4A4A4A;border-radius:3px;font-size:11px;font-weight:700;letter-spacing:.06em}
+  .cel{text-align:right;min-width:0}
+  .cel .mw{font-size:20px;font-weight:600;color:#fff;line-height:1.1;white-space:nowrap}
+  .cel .mw.neg{color:var(--bad)}
+  .cel .barre{height:5px;margin:4px 0 3px auto;background:var(--or);max-width:100%}
+  .cel .oc{color:var(--dim);font-size:12.5px;white-space:nowrap}
+  .cel .oc i{font-style:normal;color:var(--mute)}
+  .legende{margin-top:10px;color:var(--mute);font-size:12.5px}
+  @media (max-width:640px){
+    .ligne{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 8px}
+    .fil{grid-column:1/-1}
+    .ligne.tete span:first-child{display:none}
+    .cel .mw{font-size:17px}
+    .cel .oc{font-size:11px}
+    .ligne.tete{font-size:11.5px;letter-spacing:.04em}
+  }
+  @media (max-width:400px){.cel .mw{font-size:15px}.cel .oc{white-space:normal}}
+  .note{color:var(--dim);font-size:13.5px;max-width:90ch}
+  ul.note{padding-left:20px}
+  ul.note li{margin:4px 0}
+  footer{margin-top:40px;color:var(--mute);font-size:12.5px}
+  footer a{color:var(--dim)}
+</style>
+</head>
+<body>
+<a class="saut" href="#contenu"><span data-l="fr">Aller au contenu</span><span data-l="en" lang="en">Skip to content</span></a>
+<main class="wrap" id="contenu">
+  <p class="eyebrow"><span data-l="fr">Dossier énergie · Transport</span><span data-l="en" lang="en">Power file · Transport</span></p>
+  <h1><span data-l="fr">Rentabilité énergétique <em>des véhicules</em></span><span data-l="en" lang="en">Energy cost <em>of vehicles</em></span></h1>
+  <div class="stripe"></div>
+  <p class="lede"><span data-l="fr">Combien d'énergie coûte le transport d'une pile d'items en tracteur, en camion, en train ou en
+    drone, selon la distance et la quantité. Carburant brûlé et électricité sont comptés ensemble, en mégajoules (MJ) :
+    60 MJ par minute font 1 MW.</span><span data-l="en" lang="en">How much energy it takes to move one stack of items by tractor, truck, train or drone, by
+    distance and quantity. Burnt fuel and electricity are counted together, in megajoules (MJ): 60 MJ per minute is 1 MW.</span></p>
+  <p class="contexte" id="contexte" aria-live="polite"></p>
+
+  <h2><span data-l="fr">Par distance</span><span data-l="en" lang="en">By distance</span></h2>
+  <p class="note"><span data-l="fr">Un seul véhicule qui tourne sans attendre, plein à l'aller et vide au retour. Distance d'un aller.</span><span data-l="en" lang="en">A
+    single vehicle running non-stop, full on the way out and empty on the way back. One-way distance.</span></p>
+  <div class="tab" id="distance" role="table"></div>
+  <p class="legende"><span data-l="fr">MJ par pile transportée (barre courte : moins d'énergie), puis débit maximal d'un véhicule.</span><span data-l="en" lang="en">MJ per
+    stack moved (short bar: less energy), then the most one vehicle can carry.</span></p>
+
+  <h2><span data-l="fr">Par quantité, à 2 km</span><span data-l="en" lang="en">By quantity, at 2 km</span></h2>
+  <p class="note"><span data-l="fr">Puissance totale pour tenir un débit donné. Repère : 10 piles par minute font 1 000 items par minute
+    pour un item qui s'empile par 100.</span><span data-l="en" lang="en">Total power to sustain a given rate. For scale: 10 stacks per minute is 1,000 items
+    per minute for an item that stacks to 100.</span></p>
+  <div class="tab" id="debit" role="table"></div>
+  <p class="legende"><span data-l="fr">MW moyens, puis nombre de véhicules (ou de trains) nécessaires.</span><span data-l="en" lang="en">Average MW, then the number of
+    vehicles (or trains) needed.</span></p>
+
+  <h2><span data-l="fr">Fluides</span><span data-l="en" lang="en">Fluids</span></h2>
+  <p class="note"><span data-l="fr">Même calcul par m³, sans conditionnement.</span><span data-l="en" lang="en">Same calculation per m³, without packaging.</span></p>
+  <div class="tab" id="fluides" role="table"></div>
+
+  <h2><span data-l="fr">Drone : quel carburant, à 2 km</span><span data-l="en" lang="en">Drone: which fuel, at 2 km</span></h2>
+  <p class="note"><span data-l="fr">L'énergie d'un trajet ne dépend pas du carburant ; seule la vitesse change, donc le débit.</span><span data-l="en" lang="en">The energy of
+    a trip does not depend on the fuel; only the speed changes, and so the rate.</span></p>
+  <div class="tab" id="carburants" role="table"></div>
+
+  <h2><span data-l="fr">Hypothèses</span><span data-l="en" lang="en">Assumptions</span></h2>
+  <ul class="note">
+    <li><span data-l="fr">Meilleur cas : terrain plat, vitesse maximale tenue, aucune attente. La distance est celle du trajet réel : une
+      route ou une voie fait des détours qu'un drone ne fait pas.</span><span data-l="en" lang="en">Best case: flat ground, top speed held, no waiting.
+      Distance is that of the actual route: a road or railway takes detours that a drone does not.</span></li>
+    <li><span data-l="fr">Tracteur, camion, explorateur : leur puissance (55, 75 et 90 MW) est comptée pendant tout le trajet, plus la
+      station (20 MW pendant les 8 s à quai). L'énergie est la même quel que soit le carburant.</span><span data-l="en" lang="en">Tractor, truck, explorer:
+      their power (55, 75 and 90 MW) is counted for the whole trip, plus the station (20 MW for the 8 s docked). The energy is
+      the same whatever the fuel.</span></li>
+    <li><span data-l="fr">Train : une locomotive et deux gares (50 MW chacune, en permanence), plus 50 MW par quai de fret pendant les 27 s
+      de chargement. La locomotive prend 25 MW au minimum et 110 MW à pleine puissance.</span><span data-l="en" lang="en">Train: one locomotive and two
+      stations (50 MW each, at all times), plus 50 MW per freight platform during the 27 s of loading. The locomotive draws
+      25 MW at least and 110 MW at full power.</span></li>
+    <li><span data-l="fr">La consommation du train entre ces deux bornes est une estimation : effort calculé d'après les masses et les
+      résistances relevées sur le wiki, sans pente ni récupération au freinage. « Au plus » donne la valeur si la locomotive
+      restait à 110 MW pendant tout le trajet.</span><span data-l="en" lang="en">The train's draw between these two bounds is an estimate: effort worked out
+      from the masses and resistances listed on the wiki, with no slope and no regenerative braking. "At most" gives the
+      value if the locomotive stayed at 110 MW for the whole trip.</span></li>
+    <li><span data-l="fr">Drone : 24 000 MJ par aller-retour, plus 12 MJ par mètre de distance (mesures de joueurs), et deux ports à 100 MW
+      en permanence par drone. Il vole ici à la batterie.</span><span data-l="en" lang="en">Drone: 24,000 MJ per round trip, plus 12 MJ per metre of distance
+      (players' measurements), and two ports at 100 MW at all times per drone. It flies on batteries here.</span></li>
+    <li><span data-l="fr">Non compté : la fabrication et le conditionnement du carburant, et la limite des convoyeurs qui remplissent les
+      stations.</span><span data-l="en" lang="en">Not counted: making and packaging the fuel, and the limit of the belts that feed the stations.</span></li>
+  </ul>
+
+<!-- PATCHNOTES:START -->
+<style>.pn{--pn-or:var(--f-or);--pn-disp:var(--f-police);--pn-body:var(--f-police);--pn-panel:var(--f-fenetre);
+  --pn-deep:var(--f-creux);--pn-line:var(--f-trait);--pn-ink:var(--f-encre);--pn-dim:var(--f-encre2);display:flex;font-family:var(--pn-body);text-align:left}
+.pn *{box-sizing:border-box}
+.pn-btn{all:unset;box-sizing:border-box;position:relative;cursor:pointer;display:flex;align-items:center;gap:7px;
+  padding:0 12px;background:none;
+  font:600 12px/1 var(--f-police);letter-spacing:.08em;color:var(--f-encre);
+  transition:color .15s,background .15s}
+.pn-btn svg{width:13px;height:13px;flex:none;fill:none;stroke:var(--f-or);stroke-width:1.6}
+.pn-btn:hover{background:#4A4A4A}
+.pn-btn[aria-expanded=true]{background:var(--f-or);color:var(--f-or-encre)}
+.pn-btn[aria-expanded=true] svg{stroke:var(--f-or-encre)}
+.pn-btn:focus-visible{outline:2px solid var(--f-or-clair);outline-offset:1px}
+.pn-dot{display:none;position:absolute;left:3px;top:3px;width:8px;height:8px;border-radius:50%;background:var(--f-or);
+  box-shadow:0 0 0 2px var(--f-barre)}
+.pn-neuf .pn-dot{display:block;animation:pn-pulse 1.8s ease-in-out infinite}
+.pn-ajust:not(.pn-neuf) .pn-dot{display:block;width:6px;height:6px;left:4px;top:4px;background:#9a9a9a}
+.pn-neuf .pn-btn[aria-expanded=true] .pn-dot{background:var(--f-or-encre)}
+@keyframes pn-pulse{50%{box-shadow:0 0 0 2px var(--f-barre),0 0 0 5px rgba(229,147,69,.35)}}
+@media (prefers-reduced-motion:reduce){.pn-neuf .pn-dot{animation:none}}
+.pn-panel{position:fixed;top:var(--f-barre-h);right:0;width:min(440px,calc(100vw - 24px));max-height:min(72vh,640px);
+  overflow:auto;overscroll-behavior:contain;overflow-anchor:none;background:var(--pn-panel);color:var(--pn-ink);scrollbar-width:thin;scrollbar-color:#4a4a4a transparent;
+  box-shadow:var(--f-ombre)}
+.pn-panel[hidden]{display:none}
+.pn-hz{height:3px;background:var(--pn-or)}
+.pn-head{display:flex;align-items:center;gap:12px;padding:12px 0 12px 16px;background:var(--f-barre)}
+.pn-head > div{flex:1;min-width:0}
+.pn-slot{flex:none;width:42px;height:42px;display:grid;place-items:center;background:var(--f-case);border-radius:3px}
+.pn-slot img{width:30px;height:30px;object-fit:contain;display:block}
+.pn-title{margin:0;padding:0;border:0;background:none;font-family:var(--pn-disp);font-weight:600;font-size:1.08rem;
+  line-height:1.15;letter-spacing:0;color:var(--pn-ink)}
+.pn-sub{margin:3px 0 0;padding:0;font-size:.86rem;line-height:1.3;color:var(--pn-dim);max-width:none}
+.pn-x{all:unset;flex:none;cursor:pointer;align-self:stretch;width:44px;margin:-12px 0;display:grid;place-items:center;color:#fff;
+  background:#4A4A4A;font:400 22px/1 system-ui,sans-serif}
+.pn-x:hover,.pn-x:focus-visible{background:var(--pn-or);color:var(--f-or-encre)}
+.pn-cur{padding:14px 16px 6px}
+.pn-meta{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;margin-bottom:5px}
+.pn-v{font-family:var(--pn-disp);font-weight:700;font-size:.85rem;padding:1px 7px;background:var(--pn-or);
+  color:var(--f-or-encre);border-radius:2px}
+.pn-d{font-family:var(--pn-disp);font-size:.88rem;color:var(--pn-dim);letter-spacing:.03em}
+.pn-nv{display:none;font-family:var(--pn-disp);font-weight:700;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--pn-or)}
+.pn-new > .pn-meta .pn-nv{display:inline}
+.pn-tt{margin:0 0 4px;padding:0;border:0;background:none;font-family:var(--pn-disp);font-weight:700;font-size:1rem;line-height:1.25;
+  letter-spacing:0;color:var(--pn-ink)}
+.pn-t{margin:0;padding:0;font-size:.92rem;line-height:1.5;color:var(--pn-ink);max-width:none}
+.pn-co{overflow:hidden}
+.pn-aj{margin:10px 0 2px;border-top:1px dashed var(--pn-line)}
+.pn-aj > summary{cursor:pointer;list-style:none;padding:8px 0;font-family:var(--pn-disp);font-weight:600;font-size:.78rem;line-height:1;
+  letter-spacing:.06em;text-transform:uppercase;color:var(--pn-dim)}
+.pn-aj > summary::-webkit-details-marker{display:none}
+.pn-aj > summary::before,.pn-g > summary::before,.pn-site > summary::before{content:"+";display:inline-block;width:1.1em;color:var(--pn-or);font-weight:700}
+.pn-aj[open] > summary::before,.pn-g[open] > summary::before,.pn-site[open] > summary::before{content:"\2212"}
+.pn-aj > summary:hover,.pn-aj > summary:focus-visible{color:var(--pn-ink)}
+.pn-aj ul{list-style:none;margin:0;padding:0 0 8px}
+.pn-aj li{display:flex;gap:8px;align-items:baseline;padding:3px 0;font-size:.82rem;line-height:1.4;color:var(--pn-dim)}
+.pn-aj .n{flex:none;font-family:var(--pn-disp);font-weight:600;font-size:.72rem;line-height:1;color:#a3a3a3;min-width:3.4em;font-variant-numeric:tabular-nums}
+.pn-aj li.fx{padding:1px 0 1px 3.4em;gap:6px;font-size:.74rem;line-height:1.35;color:#6d6d6d}
+.pn-aj li.fx::before{content:"\21B3";flex:none;color:#555}
+.pn-aj li.fx .n{font-weight:500;font-size:.66rem;color:#5c5c5c;min-width:0}
+.pn-pt{display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--pn-or);margin-left:6px;vertical-align:middle}
+.pn-hist{margin:0;padding:0 16px 8px;list-style:none;border-top:1px solid var(--pn-line)}
+.pn-g{border-bottom:1px solid var(--pn-line)}
+.pn-g > summary{cursor:pointer;list-style:none;display:flex;gap:10px;align-items:baseline;padding:9px 0;font-size:.9rem;color:var(--pn-ink)}
+.pn-g > summary::-webkit-details-marker{display:none}
+.pn-g > summary:focus-visible,.pn-site > summary:focus-visible,.pn-aj > summary:focus-visible{outline:2px solid var(--pn-or);outline-offset:2px}
+.pn-g > summary::before{flex:none}
+.pn-hv{flex:none;font-family:var(--pn-disp);font-weight:700;font-size:.8rem;color:var(--pn-dim);min-width:4.4em}
+.pn-hn{flex:1;min-width:0}
+.pn-hc{flex:none;font-size:.72rem;color:#888}
+.pn-gd{padding:0 0 8px 1.1em}
+.pn-gd .pn-t{font-size:.86rem;color:var(--pn-dim)}
+.pn-gd .pn-aj{margin-top:6px}
+.pn-site{margin:0 16px;border-top:1px dashed var(--pn-line)}
+.pn-site > summary{cursor:pointer;list-style:none;padding:10px 0;font-family:var(--pn-disp);font-weight:600;font-size:.9rem;color:var(--pn-dim)}
+.pn-site > summary::-webkit-details-marker{display:none}
+.pn-site > summary small{font-weight:400;font-size:.8rem;margin-left:4px}
+.pn-site > summary:hover{color:var(--pn-ink)}
+.pn-site .pn-hist{padding:0 0 6px;border-top:0}
+.pn-site + .pn-hist{margin-top:4px}
+.pn-tout{display:block;margin:2px 16px 10px;font-size:.84rem;color:var(--pn-or);text-decoration:none}
+.pn-tout:hover,.pn-tout:focus-visible{text-decoration:underline}
+.pn-foot{height:8px}
+html:not([lang|=en]) .pn [data-l=en],html[lang|=en] .pn [data-l=fr]{display:none}
+@media (max-width:560px){.pn-btn{padding:0 8px;gap:5px}.pn-panel{width:100vw}}
+@media print{.pn{display:none}}</style>
+<div class="pn" id="journal" data-fdock data-outil="energie-vehicules.html" data-v="1.0.0">
+<button type="button" class="pn-btn" aria-expanded="false" aria-controls="pn-panel" data-fr-title="Journal des révisions : ce qui a changé" data-en-title="Revision log: what changed" title="Journal des révisions : ce qui a changé"><span class="pn-dot" aria-hidden="true"></span><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5h8v11H3z"/><path d="M5 4.5h4M5 7h4M5 9.5h2.5"/></svg><span>v1.0.0</span></button>
+<div class="pn-panel" id="pn-panel" role="region" aria-labelledby="pn-titre" hidden><div class="pn-hz"></div>
+<div class="pn-head"><span class="pn-slot"><img src="data:image/webp;base64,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" alt=""></span><div><div class="pn-title" id="pn-titre" role="heading" aria-level="2"><span data-l="fr">Journal des révisions</span><span data-l="en" lang="en">Revision log</span></div>
+<p class="pn-sub"><span data-l="fr">Version 1.0.0, mise à jour le 29/12/2026</span><span data-l="en" lang="en">Version 1.0.0, updated 29 Dec 2026</span></p></div><button type="button" class="pn-x" data-fr-aria-label="Fermer" data-en-aria-label="Close" aria-label="Fermer">×</button></div>
+<div class="pn-cur" data-v="1.0.0" data-niv="feat" data-src="outil"><div class="pn-meta"><span class="pn-v">v1.0.0</span><time class="pn-d" datetime="2026-12-29"><span data-l="fr">29/12/2026</span><span data-l="en" lang="en">29 Dec 2026</span></time><span class="pn-nv"><span data-l="fr">nouveau</span><span data-l="en" lang="en">new</span></span></div><h3 class="pn-tt"><span data-l="fr">Rentabilité énergétique des véhicules</span><span data-l="en" lang="en">Energy cost of vehicles</span></h3><p class="pn-t"><span data-l="fr">Combien d&#x27;énergie coûte une pile transportée en tracteur, camion, explorateur, train ou drone, à 1, 2 et 5 km, et combien de MW et de véhicules pour 1, 10 ou 50 piles par minute. Fluides et carburants du drone compris. Avec une partie importée, les modes pas encore débloqués sont grisés.</span><span data-l="en" lang="en">How much energy one stack costs by tractor, truck, explorer, train or drone, at 1, 2 and 5 km, and how many MW and vehicles for 1, 10 or 50 stacks per minute. Fluids and drone fuels included. With an imported game, modes not yet unlocked are greyed out.</span></p></div>
+
+<a class="pn-tout" href="journal.html"><span data-l="fr">Tout le journal →</span><span data-l="en" lang="en">Full log →</span></a>
+<div class="pn-foot"></div></div></div>
+<script>(function(){
+  var r = document.getElementById('journal'); if(!r) return;
+  var b = r.querySelector('.pn-btn'), p = r.querySelector('.pn-panel'), x = r.querySelector('.pn-x');
+  var KO = 'ficsit-tools:vu2:' + r.dataset.outil, KS = 'ficsit-tools:vu2:site', V = {outil: r.dataset.v, site: r.dataset.sv};
+  var K = {outil: KO, site: KS}, vu = {outil: null, site: null};
+  try{ localStorage.removeItem('ficsit-tools:vu:' + r.dataset.outil); }catch(e){}
+  try{ vu.outil = localStorage.getItem(KO); vu.site = localStorage.getItem(KS); }catch(e){}
+  function seg(s){ var n = s.split('.').map(Number); while(n.length < 3) n.push(0); return n; }
+  function cmp(a, c){ a = seg(a); c = seg(c);
+    for(var i = 0; i < Math.max(a.length, c.length); i++){ var d = (a[i] || 0) - (c[i] || 0); if(d) return d; } return 0; }
+  var RANG = {feat: 3, aj: 2, fix: 1}, haut = 0;
+  r.querySelectorAll('[data-v]').forEach(function(e){
+    var s = e.dataset.src, v = vu[s];
+    if(v === null) { if(RANG[e.dataset.niv] > haut) haut = RANG[e.dataset.niv]; return; }
+    if(cmp(e.dataset.v, v) <= 0) return;
+    e.classList.add('pn-new'); if(RANG[e.dataset.niv] > haut) haut = RANG[e.dataset.niv];
+    if(e.tagName === 'SUMMARY' || e.tagName === 'LI'){ var pt = document.createElement('i'); pt.className = 'pn-pt'; pt.setAttribute('aria-hidden', 'true');
+      (e.tagName === 'LI' ? e.querySelector('.n') : e.querySelector('.pn-hn')).appendChild(pt); }
+    for(var d = e.closest('details'); d; d = d.parentElement && d.parentElement.closest('details')) d.open = true;
+  });
+  function niveau(){ r.classList.toggle('pn-neuf', haut >= 3); r.classList.toggle('pn-ajust', haut === 2); }
+  niveau();
+  // replis (versions, ajustements, journal Site) : ouverts au survol, gardés ouverts au clic ; un second clic les ferme.
+  // Sans survol (tactile), le clic ouvre et ferme. Un repli ouvert d'office (nouveautés, dernière version) est déjà gardé.
+  var survol = window.matchMedia && matchMedia('(hover:hover) and (pointer:fine)').matches;
+  // ouverture vers le bas, fermeture en remontant (hauteur et transparence du contenu) ; sans animation si le système demande moins de mouvement
+  var calme = window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches;
+  function glisse(d, vers){
+    var c = d.querySelector(':scope > .pn-co'), h0 = c && d.open ? c.getBoundingClientRect().height : 0;   // fermé : on part de zéro
+    if(d._an){ d._an.cancel(); d._an = null; }
+    if(vers){ d._ferm = false; d.open = true; } else if(!d.open){ return; }
+    if(!c || calme || !c.animate){ if(!vers) d.open = false; return; }
+    var h1 = vers ? c.scrollHeight : 0;
+    if(vers) h0 = Math.min(h0, h1);
+    var a = d._an = c.animate([{height: h0 + 'px', opacity: vers && !h0 ? 0 : 1}, {height: vers ? h1 + 'px' : '0px', opacity: vers ? 1 : 0}],
+      {duration: vers ? 240 : 190, easing: vers ? 'ease-out' : 'ease-in'});
+    if(!vers) d._ferm = true;
+    a.onfinish = function(){ d._an = null; if(!vers){ d.open = false; d._ferm = false; } };
+  }
+  var tous = [].slice.call(r.querySelectorAll('details.pn-g, details.pn-aj, details.pn-site')), vit = 0, mx = 0, my = 0, mt = 0, sortie;
+  p.addEventListener('mousemove', function(e){ var t = performance.now(), dt = t - mt || 1; vit = Math.hypot(e.clientX - mx, e.clientY - my) / dt; mx = e.clientX; my = e.clientY; mt = t; });
+  p.addEventListener('mouseenter', function(){ clearTimeout(sortie); });
+  p.addEventListener('mouseleave', function(){
+    clearTimeout(sortie);
+    sortie = setTimeout(function(){ tous.slice().reverse().forEach(function(o){ if(o.open && !o._ferm && o.dataset.pin !== '1') glisse(o, false); }); }, 350);
+  });
+  tous.forEach(function(d){
+    var sm = d.querySelector(':scope > summary'), t;
+    d.dataset.pin = d.open ? '1' : '';
+    sm.addEventListener('click', function(e){
+      e.preventDefault(); clearTimeout(t);
+      if(d.open && !d._ferm && d.dataset.pin === '1'){ glisse(d, false); d.dataset.pin = ''; } else { glisse(d, true); d.dataset.pin = '1'; }
+    });
+    if(!survol) return;
+    // survol : on n'ouvre que si la souris ralentit ; l'ouverture referme tout de suite les replis du dessous (la cible ne
+    // bouge pas), ceux du dessus restent ouverts jusqu'à la sortie du panneau (rien ne remonte sous le curseur)
+    sm.addEventListener('mouseenter', function(){
+      clearTimeout(t);
+      if(d.open && !d._ferm) return;
+      function essai(){
+        var v = performance.now() - mt > 90 ? 0 : vit;
+        if(v > 0.35){ t = setTimeout(essai, 70); return; }
+        glisse(d, true); d.dataset.pin = '';
+        tous.forEach(function(o){ if(o !== d && o.open && !o._ferm && o.dataset.pin !== '1' && !d.contains(o) && (d.compareDocumentPosition(o) & 4)) glisse(o, false); });
+      }
+      t = setTimeout(essai, 120);
+    });
+    sm.addEventListener('mouseleave', function(){ clearTimeout(t); });
+  });
+  function ouvrir(o){
+    p.hidden = !o; b.setAttribute('aria-expanded', o);
+    if(o){ haut = 0; niveau(); try{ localStorage.setItem(KO, V.outil); if(V.site) localStorage.setItem(KS, V.site); }catch(e){} }
+  }
+  b.addEventListener('click', function(e){ e.stopPropagation(); ouvrir(p.hidden); });
+  x.addEventListener('click', function(){ ouvrir(false); b.focus(); });
+  document.addEventListener('click', function(e){ if(!p.hidden && !r.contains(e.target)) ouvrir(false); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && !p.hidden){ ouvrir(false); b.focus(); } });
+})();</script>
+<!-- PATCHNOTES:END -->
+<footer><span data-l="fr">Puissances, capacités et paliers :</span><span data-l="en" lang="en">Power, capacities and tiers:</span>
+  <a href="https://github.com/greeny/SatisfactoryTools" target="_blank" rel="noopener">greeny/SatisfactoryTools</a>.
+  <span data-l="fr">Vitesses, masses, durées à quai et drones :</span><span data-l="en" lang="en">Speeds, masses, docking times and drones:</span>
+  <a href="https://satisfactory.wiki.gg/wiki/Vehicles" target="_blank" rel="noopener"><span data-l="fr">wiki officiel de Satisfactory</span><span data-l="en" lang="en">official Satisfactory wiki</span></a>.</footer>
+</main>
+
+<script id="payload" type="application/json">{"distances":[1000,2000,5000],"debits":[1,10,50],"solides":[{"id":"tracteur","nom":{"fr":"Tracteur","en":"Tractor"},"slug":"desc-tractor-c","palier":3,"rec":["Recipe_Tractor_C","Recipe_TruckStation_C"],"kmh":69,"mw":55,"cap":25,"dist":[[242.3652,12.464],[471.9304,6.676],[1160.6261,2.789]],"debit":[[7.87,1],[78.66,2],[393.28,8]]},{"id":"camion","nom":{"fr":"Camion","en":"Truck"},"slug":"desc-truck-c","palier":5,"rec":["Recipe_Truck_C","Recipe_TruckStation_C"],"kmh":89,"mw":75,"cap":48,"dist":[[133.0712,29.722],[259.4757,16.198],[638.6891,6.849]],"debit":[[4.32,1],[43.25,1],[216.23,4]]},{"id":"explorateur","nom":{"fr":"Explorateur","en":"Explorer"},"slug":"desc-explorer-c","palier":3,"rec":["Recipe_Explorer_C","Recipe_TruckStation_C"],"kmh":107,"mw":90,"cap":12,"dist":[[531.3396,8.645],[1036.0125,4.782],[2550.0312,2.043]],"debit":[[17.27,1],[172.67,3],[863.34,11]]},{"id":"train1","nom":{"fr":"Train, 1 wagon","en":"Train, 1 car"},"slug":"desc-locomotive-c","palier":6,"rec":["Recipe_Locomotive_C","Recipe_FreightWagon_C","Recipe_TrainStation_C","Recipe_TrainDockingStation_C"],"kmh":120,"wagons":1,"cap":32,"dist":[[616.5579,15.356],[855.0368,10.376],[1570.4735,5.26]],"debit":[[127.2,1],[147.04,1],[335.21,5]],"haut":[761.299,1155.049,2336.299]},{"id":"train4","nom":{"fr":"Train, 4 wagons","en":"Train, 4 cars"},"slug":"desc-locomotive-c","palier":6,"rec":["Recipe_Locomotive_C","Recipe_FreightWagon_C","Recipe_TrainStation_C","Recipe_TrainDockingStation_C"],"kmh":120,"wagons":4,"cap":128,"dist":[[227.9218,59.233],[288.3006,40.494],[469.4368,20.776]],"debit":[[126.72,1],[142.18,1],[235.91,2]],"haut":[261.3785,359.816,655.1285]},{"id":"train8","nom":{"fr":"Train, 8 wagons","en":"Train, 8 cars"},"slug":"desc-locomotive-c","palier":6,"rec":["Recipe_Locomotive_C","Recipe_FreightWagon_C","Recipe_TrainStation_C","Recipe_TrainDockingStation_C"],"kmh":120,"wagons":8,"cap":256,"dist":[[162.8122,113.488],[193.5076,78.63],[285.5938,40.922]],"debit":[[126.64,1],[141.35,1],[206.77,1]],"haut":[177.6669,226.8857,374.5419]},{"id":"drone","nom":{"fr":"Drone","en":"Drone"},"slug":"desc-dronetransport-c","palier":8,"rec":["Recipe_DroneTransport_C","Recipe_DroneStation_C"],"kmh":270,"cap":9,"dist":[[6859.2593,4.197],[8785.1852,3.476],[14562.963,2.295]],"debit":[[288.89,1],[1488.89,3],[7444.44,15]]}],"fluides":[{"id":"citerne","nom":{"fr":"Camion-citerne","en":"Fluid Truck"},"slug":"desc-truck-c","palier":5,"rec":["Recipe_Truck_C","Recipe_TruckStation_C"],"kmh":89,"mw":75,"cap":3200,"dist":[[1.9961,1981.447],[3.8921,1079.879],[9.5803,456.605]]},{"id":"train1","nom":{"fr":"Train, 1 wagon","en":"Train, 1 car"},"slug":"desc-locomotive-c","palier":6,"rec":["Recipe_Locomotive_C","Recipe_FreightWagon_C","Recipe_TrainStation_C","Recipe_TrainDockingStationLiquid_C"],"kmh":120,"wagons":1,"cap":2400,"dist":[[8.2208,1151.686],[11.4005,778.235],[20.9396,394.484]],"haut":[10.1507,15.4007,31.1507]},{"id":"train4","nom":{"fr":"Train, 4 wagons","en":"Train, 4 cars"},"slug":"desc-locomotive-c","palier":6,"rec":["Recipe_Locomotive_C","Recipe_FreightWagon_C","Recipe_TrainStation_C","Recipe_TrainDockingStationLiquid_C"],"kmh":120,"wagons":4,"cap":9600,"dist":[[3.039,4442.478],[3.844,3037.056],[6.2592,1558.2]],"haut":[3.485,4.7975,8.735]},{"id":"train8","nom":{"fr":"Train, 8 wagons","en":"Train, 8 cars"},"slug":"desc-locomotive-c","palier":6,"rec":["Recipe_Locomotive_C","Recipe_FreightWagon_C","Recipe_TrainStation_C","Recipe_TrainDockingStationLiquid_C"],"kmh":120,"wagons":8,"cap":19200,"dist":[[2.1708,8511.618],[2.5801,5897.276],[3.8079,3069.181]],"haut":[2.3689,3.0251,4.9939]}],"carburants":[{"item":"Packaged Fuel","ms":50,"palier":8,"u":64.0,"T":182.0,"debit":2.967,"mj":9377.78,"slug":"desc-fuel-c"},{"item":"Packaged Turbofuel","ms":60,"palier":8,"u":24.0,"T":168.7,"debit":3.202,"mj":9081.48,"slug":"desc-turbofuel-c"},{"item":"Battery","ms":75,"palier":8,"u":8.0,"T":155.3,"debit":3.476,"mj":8785.19,"slug":"desc-battery-c"},{"item":"Packaged Rocket Fuel","ms":75,"palier":8,"u":6.6667,"T":155.3,"debit":3.476,"mj":8785.19,"slug":"desc-packagedrocketfuel-c"},{"item":"Packaged Ionized Fuel","ms":100,"palier":8,"u":4.8,"T":142.0,"debit":3.803,"mj":8488.89,"slug":"desc-packagedionizedfuel-c"},{"item":"Uranium Fuel Rod","ms":90,"palier":8,"u":0.064,"T":146.4,"debit":3.687,"mj":8587.65,"slug":"desc-nuclearfuelrod-c"},{"item":"Plutonium Fuel Rod","ms":100,"palier":8,"u":0.032,"T":142.0,"debit":3.803,"mj":8488.89,"slug":"desc-plutoniumfuelrod-c"}]}</script>
+<script>
+const P = JSON.parse(document.getElementById('payload').textContent);
+const T = k => FicsitLang.t(k), TX = (k, v) => FicsitPartie.texte(k, v);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const num = (v, d) => FicsitLang.num(v, {maximumFractionDigits: d || 0});
+// trois chiffres utiles : pas de décimale à partir de 100, une à partir de 10, deux en dessous
+const fin = v => num(v, v >= 100 ? 0 : v >= 10 ? 1 : 2);
+const ico = s => s ? `<img alt="" loading="lazy" src="commun/icones-44/${s}.webp">` : '';
+const nom = m => m.nom[document.documentElement.lang.slice(0, 2)] || m.nom.fr;
+const tete = l => '<div class="ligne tete" role="row">' + l.map(c => `<span role="columnheader">${esc(c)}</span>`).join('') + '</div>';
+
+/* Lignes : {nom, slug, sous, det, palier, hors, v: [[valeur, texte, dessous] × 3]} ; disponibles d'abord, puis par
+   valeur du milieu croissante (le moins d'énergie en tête). */
+function tableau(id, colonnes, L){
+  L.sort((a, b) => a.hors - b.hors || a.v[1][0] - b.v[1][0]);
+  const max = Math.max(...L.map(l => Math.max(...l.v.map(c => c[0]))));
+  const cel = c => `<div class="cel" role="cell"><div class="mw">${esc(c[1])}</div>
+    <div class="barre" style="width:${Math.max(0.5, c[0] / max * 100).toFixed(1)}%"></div><div class="oc">${esc(c[2])}</div></div>`;
+  document.getElementById(id).innerHTML = tete([T('vehicMode'), ...colonnes])
+    + L.map(l => `<div class="ligne${l.hors ? ' hors' : ''}" role="row"><div class="fil" role="cell">
+      <div class="nom">${ico(l.slug)}<span>${esc(l.nom)}<span class="pal">${esc(TX('energiePalier', {t: l.palier}))}</span></span></div>
+      ${l.sous ? `<div class="gen">${esc(l.sous)}</div>` : ''}${l.det ? `<div class="det">${esc(l.det)}</div>` : ''}
+      ${l.hors ? `<div class="manque">${esc(T('vehicManque'))}</div>` : ''}</div>${l.v.map(cel).join('')}</div>`).join('');
+}
+
+function rendu(){
+  const p = FicsitPartie.charger(), has = p ? new Set(p.recettes) : null;
+  const hors = m => !!has && m.rec.some(r => !has.has(r));
+  document.getElementById('contexte').innerHTML = p
+    ? TX('vehicContexte', {n: esc(p.nom || '—'), t: FicsitPartie.palier(p)}) : T('vehicContexteTout');
+  const km = P.distances.map(d => TX('vehicKm', {d: num(d / 1000, 1)}));
+  const ligne = (m, v) => ({nom: nom(m), slug: m.slug, palier: m.palier, hors: hors(m), v});
+  // u : clés des textes de l'unité (piles ou m³)
+  const parDistance = (l, u) => l.map(m => ({
+    ...ligne(m, m.dist.map(([mj, q]) => [mj, TX(u.mj, {v: fin(mj)}), TX(u.debit, {v: fin(q)})])),
+    sous: TX(u.charge, {c: num(m.cap), v: num(m.kmh)}), det: m.haut ? TX('vehicHaut', {l: m.haut.map(fin).join(' · ')}) : ''}));
+  tableau('distance', km, parDistance(P.solides, {mj: 'vehicMj', debit: 'vehicPilesMin', charge: 'vehicPiles'}));
+  tableau('fluides', km, parDistance(P.fluides, {mj: 'vehicMjM3', debit: 'vehicM3Min', charge: 'vehicM3'}));
+  tableau('debit', P.debits.map(q => TX(q > 1 ? 'vehicPilesMin' : 'vehicPileMin', {v: num(q)})),
+    P.solides.map(m => ligne(m, m.debit.map(([mw, n]) => [mw, TX('vehicMw', {v: fin(mw)}), TX(n > 1 ? 'vehicNb' : 'vehicNb1', {n: num(n)})]))));
+  const dr = P.solides.find(m => m.id === 'drone');
+  document.getElementById('carburants').innerHTML = tete(['vehicCarburant', 'vehicParTrajet', 'vehicDuree', 'vehicDebit'].map(T))
+    + P.carburants.map(c => `<div class="ligne${hors(dr) ? ' hors' : ''}" role="row"><div class="fil" role="cell"><div class="nom">${ico(c.slug)}
+      <span>${esc(FicsitLang.item(c.item))}</span></div><div class="gen">${esc(TX('vehicVitesse', {v: num(c.ms * 3.6)}))}</div></div>`
+      + [num(c.u, c.u < 1 ? 3 : 1), TX('vehicSecondes', {v: num(c.T)}), TX('vehicPilesMin', {v: num(c.debit, 2)})]
+        .map(t => `<div class="cel" role="cell"><div class="mw">${esc(t)}</div></div>`).join('') + '</div>').join('');
+}
+
+FicsitLang.on(rendu);
+FicsitPartie.surChangement(rendu);
+rendu();
+</script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+{
+ "_doc": "Véhicules de transport et leurs stations, absents du référentiel. Relevé à la main ; chaque bloc cite sa source. Sert à energie-vehicules.html par scripts/vehicules.py. Corriger ici, puis bash scripts/tout.sh.",
+ "releve_le": "2026-12-29",
+ "sources": {
+  "donnees": "greeny/SatisfactoryTools, branche dev, data/data.json (buildings : metadata.powerConsumption et description ; schematics : tier)",
+  "wiki": "https://satisfactory.wiki.gg",
+  "discussion": "https://satisfactory.wiki.gg/wiki/Talk:Drone (mesures de joueurs, 2026)"
+ },
+ "routiers": {
+  "_source": "MW et cases : donnees ; vitesse sur sol plat : wiki, pages Tractor, Truck, Explorer, Fluid Truck (camion-citerne : patch 1.2, absent de donnees, MW et capacité du wiki)",
+  "tracteur": {"nom": {"fr": "Tracteur", "en": "Tractor"}, "slug": "desc-tractor-c", "mw": 55, "kmh": 69, "cases": 25, "palier": 3, "rec": ["Recipe_Tractor_C", "Recipe_TruckStation_C"]},
+  "camion": {"nom": {"fr": "Camion", "en": "Truck"}, "slug": "desc-truck-c", "mw": 75, "kmh": 89, "cases": 48, "palier": 5, "rec": ["Recipe_Truck_C", "Recipe_TruckStation_C"]},
+  "explorateur": {"nom": {"fr": "Explorateur", "en": "Explorer"}, "slug": "desc-explorer-c", "mw": 90, "kmh": 107, "cases": 12, "palier": 3, "rec": ["Recipe_Explorer_C", "Recipe_TruckStation_C"]},
+  "citerne": {"nom": {"fr": "Camion-citerne", "en": "Fluid Truck"}, "slug": "desc-truck-c", "mw": 75, "kmh": 89, "m3": 3200, "palier": 5, "rec": ["Recipe_Truck_C", "Recipe_TruckStation_C"],
+   "_rec": "classe de la recette du camion-citerne non relevée : même jalon (Logistics Mk.4) que le camion, dont la recette sert de repère"}
+ },
+ "stationRoutiere": {
+  "_source": "wiki, page Truck Station : 20 MW quand un véhicule est présent, 8 s à quai (la même durée est supposée pour la station de fluides)",
+  "mw": 20, "quai": 8
+ },
+ "train": {
+  "_source": "wiki, pages Electric Locomotive (puissance, forces, résistances), Freight Car (masses, 32 cases, 2 400 m³ depuis le patch 1.2), Train Station (50 MW en permanence), Freight Platform (50 MW pendant les 27,08 s à quai)",
+  "slug": "desc-locomotive-c", "palier": 6,
+  "mwMin": 25, "mwMax": 110, "kmh": 120,
+  "masseLoco": 300, "masseWagon": 30, "masseCharge": 100,
+  "force": 2000, "kmhForce": 60, "freinHaut": 600, "freinBas": 2000, "kmhFrein": 80, "airLoco": 900, "airWagon": 200,
+  "resLoco": 19.4, "resWagon": [5.8, 6.9],
+  "_res": "kN à 120 km/h : traînée 15 + roulement 4,4 (locomotive) ; traînée 5,4 + roulement 0,4 (vide) à 1,5 (plein) par wagon",
+  "cases": 32, "m3": 2400, "mwGare": 50, "mwQuai": 50, "quai": 27.08,
+  "rec": ["Recipe_Locomotive_C", "Recipe_FreightWagon_C", "Recipe_TrainStation_C"],
+  "recQuai": "Recipe_TrainDockingStation_C", "recQuaiFluide": "Recipe_TrainDockingStationLiquid_C"
+ },
+ "drone": {
+  "_source": "donnees : 9 cases, port 100 MW ; wiki, page Drone : vitesse par carburant, 51 s de décollage et d'atterrissage par port ; discussion : 24 000 MJ par aller-retour + 12 MJ par mètre de distance",
+  "nom": {"fr": "Drone", "en": "Drone"}, "slug": "desc-dronetransport-c", "palier": 8,
+  "cases": 9, "mwPort": 100, "escale": 51, "mjTrajet": 24000, "mjMetre": 12,
+  "ms": {"Packaged Fuel": 50, "Packaged Turbofuel": 60, "Battery": 75, "Packaged Rocket Fuel": 75, "Packaged Ionized Fuel": 100, "Uranium Fuel Rod": 90, "Plutonium Fuel Rod": 100},
+  "reference": "Battery",
+  "rec": ["Recipe_DroneTransport_C", "Recipe_DroneStation_C"]
+ }
+}

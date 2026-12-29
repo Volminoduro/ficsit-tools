@@ -41,6 +41,7 @@ python3 scripts/verif_payloads.py
 node scripts/test_partie.js
 node scripts/test_planner.js
 node scripts/test_flux.js
+python3 scripts/vehicules.py --tester
 
 if [ "$tests" = 1 ]; then
   echo "== pages dans un navigateur"

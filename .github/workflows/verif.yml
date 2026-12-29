@@ -9,7 +9,7 @@ permissions:
   contents: read
 jobs:
   pages:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04 # Playwright 1.56.1 ne prend pas en charge ubuntu-26.04
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4

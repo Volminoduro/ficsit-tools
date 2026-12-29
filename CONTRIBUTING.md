@@ -28,6 +28,7 @@ bash scripts/tout.sh          # ~30 s sans navigateur (--sans-tests), ~2 min ave
 
 - `node scripts/test_planner.js` — moteur du planificateur ;
 - `node scripts/test_flux.js` — calcul de débit du Depot sur des usines synthétiques ;
+- `python3 scripts/vehicules.py --tester` — calcul d'énergie des véhicules ;
 - `node scripts/test_partie.js` — lecture de sauvegarde ;
 - `node scripts/test_pages.js` — chaque page dans Chromium (FR puis EN, mobile, fonctionnel) ;
 - `node scripts/captures.js` — captures de référence.

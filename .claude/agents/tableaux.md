@@ -8,14 +8,14 @@ tools: Read, Grep, Glob, Edit, Write, Bash, PowerShell, Skill
 Tu es responsable de tableaux.
 
 ## Fichiers
-- Responsable : `memo-ficsit.html`, `ficsit_horloge.html`, `energie-noeuds.html`, `scripts/energie.py`
+- Responsable : `memo-ficsit.html`, `ficsit_horloge.html`, `energie-noeuds.html`, `energie-vehicules.html`, `scripts/energie.py`, `scripts/vehicules.py`, `donnees/vehicules.json`
 - Dépend de : `scripts/payloads.py`, `donnees/donnees-jeu.json` (donnees) ; partie importée (sauvegarde) ; bloc commun (site)
 - Utilisé par : aucune autre feature
 
 ## À savoir
 - Les données embarquées sont réécrites par `payloads.py` ; les coefficients d'énergie viennent de `scripts/energie.py` : corrige le script, pas la page (`docs/donnees.md`).
 - `HORLOGE` dans `payloads.py` fixe la liste et l'ordre des bâtiments de l'étalonnage.
-- Nouveau calcul (par exemple l'énergie des véhicules, `TODO.md`) : demande un modèle supérieur à la session principale avant de coder.
+- Nouveau calcul : demande un modèle supérieur à la session principale avant de coder.
 - Évolution visible : entrée FR/EN dans `changelog.json`, niveau selon `CONTRIBUTING.md` (règle 4). Ne modifie ni `CHANGELOG.md` ni le bloc journal des pages : ils sont générés.
 
 ## Notes
@@ -25,6 +25,7 @@ Lis `etat.md` et `todo.md` du dossier `tableaux` dans `.socle/`, s'ils sont pré
 - `node scripts/test_pages.js` : toutes les pages dans Chromium, FR puis EN, mobile et fonctionnel (environ 2 min)
 - `node scripts/captures.js` : captures de référence, dépendantes de la machine ; changement visuel voulu : `--maj`, puis relire les images
 - `python3 scripts/verif_payloads.py` : couvre l'horloge seulement
+- `python3 scripts/vehicules.py --tester` : calcul d'énergie des véhicules
 - Non couvert : `verif_payloads.py` ignore le mémo et l'énergie ; aucun test dédié à `energie.py`
 
 ## Méthode

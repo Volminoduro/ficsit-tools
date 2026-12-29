@@ -7,6 +7,14 @@
     },
     "entrees": [
       {
+        "version": "1.13.3",
+        "date": "2026-12-29",
+        "texte": {
+          "fr": "Nouvel onglet « Véhicules » ; onglets resserrés entre 1280 et 1439 px pour ne pas chevaucher la version et « Ma partie ».",
+          "en": "New “Vehicles” tab; tabs tightened between 1280 and 1439 px so they do not overlap the version and “My game”."
+        }
+      },
+      {
         "version": "1.13.2",
         "date": "2026-10-19",
         "texte": {

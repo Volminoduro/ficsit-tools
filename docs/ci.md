@@ -9,4 +9,4 @@ Trois workflows GitHub Actions, dans `.github/workflows/` :
   - Le recalcul complet tourne aussi chaque lundi sur `main` et à la demande (`workflow_dispatch`), pour qu'un saut à tort ne reste pas caché.
 - `source.yml`, chaque lundi (ou à la demande) : régénère le référentiel depuis `greeny/SatisfactoryTools` et échoue si la source a changé, date de récupération mise à part. C'est le signal qu'une mise à jour du jeu est à intégrer. Ne bloque aucune PR.
 
-Versions épinglées dans les workflows (Python 3.12, Pillow 12.3.0, Node 22, Playwright 1.56.1) : une autre version de Pillow pourrait ré-encoder les icônes différemment et faire échouer la première vérification sans vraie raison.
+Versions épinglées dans les workflows (Python 3.12, Pillow 12.3.0, Node 22, Playwright 1.56.1 ; Ubuntu 24.04 pour `verif.yml`, car ce Playwright ne prend pas en charge 26.04) : une autre version de Pillow pourrait ré-encoder les icônes différemment et faire échouer la première vérification sans vraie raison.

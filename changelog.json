@@ -7,6 +7,14 @@
     },
     "entrees": [
       {
+        "version": "1.13.3",
+        "date": "2026-12-29",
+        "texte": {
+          "fr": "Nouvel onglet « Véhicules » ; onglets resserrés entre 1280 et 1439 px pour ne pas chevaucher la version et « Ma partie ».",
+          "en": "New “Vehicles” tab; tabs tightened between 1280 and 1439 px so they do not overlap the version and “My game”."
+        }
+      },
+      {
         "version": "1.13.2",
         "date": "2026-10-19",
         "texte": {
@@ -1409,6 +1417,26 @@
           "texte": {
             "fr": "À lire sans rien régler : combien de MW nets tirer d'un seul nœud, filière par filière (charbon, carburant et ses variantes, turbocarburant, carburant de fusée, carburant ionisé, uranium, géothermie), par pureté du nœud, à 100 % et à 250 % de cadence. Nets : extraction, machines de la chaîne et ressources d'appoint payées. Avec une partie importée, foreuse, convoyeur et tuyau sont les vôtres, et les filières pas débloquées sont grisées.",
             "en": "To read without setting anything: how many net MW to draw from a single node, chain by chain (coal, fuel and its variants, turbofuel, rocket fuel, ionized fuel, uranium, geothermal), by node purity, at 100% and 250% clock speed. Net of extraction, the chain's machines and the top-up resources paid for. With an imported game, the miner, conveyor and pipe are yours, and chains not yet unlocked are greyed out."
+          }
+        }
+      ]
+    },
+    "energie-vehicules.html": {
+      "nom": {
+        "fr": "Rentabilité énergétique des véhicules",
+        "en": "Energy cost of vehicles"
+      },
+      "entrees": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-29",
+          "titre": {
+            "fr": "Rentabilité énergétique des véhicules",
+            "en": "Energy cost of vehicles"
+          },
+          "texte": {
+            "fr": "Combien d'énergie coûte une pile transportée en tracteur, camion, explorateur, train ou drone, à 1, 2 et 5 km, et combien de MW et de véhicules pour 1, 10 ou 50 piles par minute. Fluides et carburants du drone compris. Avec une partie importée, les modes pas encore débloqués sont grisés.",
+            "en": "How much energy one stack costs by tractor, truck, explorer, train or drone, at 1, 2 and 5 km, and how many MW and vehicles for 1, 10 or 50 stacks per minute. Fluids and drone fuels included. With an imported game, modes not yet unlocked are greyed out."
           }
         }
       ]

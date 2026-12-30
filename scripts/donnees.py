@@ -314,6 +314,9 @@ def icones(ref):
     from PIL import Image
     ICO.mkdir(parents=True, exist_ok=True)
     slugs = {v["slug"] for v in ref["items"].values()} | {v["slug"] for v in ref["batiments"].values()}
+    # véhicules (donnees/vehicules.json, relevé à la main) : icônes de la même source
+    vehic = json.loads((OUT / "vehicules.json").read_text(encoding="utf-8"))
+    slugs |= {v["slug"] for v in [*vehic["routiers"].values(), vehic["train"], vehic["drone"]] if isinstance(v, dict)}
     neuf = 0
     for slug in sorted(slugs):
         dest = ICO / f"{slug}.webp"

@@ -11,6 +11,8 @@ Chaque page a un lien « Aller au contenu » (visible au clavier) et une zone pr
 
 *EN — Accessibility and metadata. Every page has a “Skip to content” link (visible with the keyboard) and a main region that screen readers can find. Pages carry a description, a theme colour and sharing metadata. Log version numbers are a little easier to read.*
 
+- **1.13.3** (29/12/2026) : Nouvel onglet « Véhicules » ; onglets resserrés entre 1280 et 1439 px pour ne pas chevaucher la version et « Ma partie ».
+  *EN — New “Vehicles” tab; tabs tightened between 1280 and 1439 px so they do not overlap the version and “My game”.*
 - **1.13.2** (19/10/2026) : Le planificateur et le Depot ne sont plus signalés « en chantier » (carte de l'accueil, titre, losange de l'onglet).
   *EN — The planner and the Depot are no longer flagged “work in progress” (home card, title, tab diamond).*
 - **1.13.1** (16/10/2026) : Cibles tactiles d'au moins 24 px (onglets du planificateur, barre du graphe, journal), panneau Bilan atteignable au clavier, titres de l'accueil dans l'ordre.
@@ -554,3 +556,11 @@ Profondeur de l'arbre de production et nombre d'items intermédiaires de chaque 
   *EN — Resource icons in each chain's description.*
 - **1.0.1** (01/10/2026) : Carburant ionisé : ses éclats de charge passent par la recette synthétique (palier 9) ; la filière donne environ 23 900 MW nets par nœud de pétrole normal.
   *EN — Ionized fuel: its power shards come from the synthetic recipe (tier 9); the chain yields about 23,900 net MW per normal oil node.*
+
+## Rentabilité énergétique des véhicules / Energy cost of vehicles — `energie-vehicules.html`
+
+### v1.0.0 — Rentabilité énergétique des véhicules (29/12/2026)
+
+Combien d'énergie coûte une pile transportée en tracteur, camion, explorateur, train ou drone, à 1, 2 et 5 km, et combien de MW et de véhicules pour 1, 10 ou 50 piles par minute. Fluides et carburants du drone compris. Avec une partie importée, les modes pas encore débloqués sont grisés.
+
+*EN — Energy cost of vehicles. How much energy one stack costs by tractor, truck, explorer, train or drone, at 1, 2 and 5 km, and how many MW and vehicles for 1, 10 or 50 stacks per minute. Fluids and drone fuels included. With an imported game, modes not yet unlocked are greyed out.*
